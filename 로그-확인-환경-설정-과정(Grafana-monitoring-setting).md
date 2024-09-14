@@ -1,4 +1,4 @@
-## [init] grafana monitoring setting for server's healthy check from prometheus and application's logs from loki
+## grafana monitoring setting for server's healthy check from prometheus and application's logs from loki
 
 1. 로그 확인 환경 설정 과정
   * [Prometheus 프로젝트에 적용](https://cutewonny.tistory.com/entry/prometheus)   
