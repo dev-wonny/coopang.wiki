@@ -29,3 +29,27 @@ com.example.myapp
         └── OrderRequest.java
 
 ```
+
+
+```
+src/main/java
+    └── com
+        └── coopang
+            └── user
+                ├── domain
+                │   ├── model
+                │   ├── repository
+                │   └── service
+                ├── application
+                │   └── service
+                ├── infrastructure
+                │   ├── persistence
+                │   ├── external
+                │   └── security
+                │       ├── PasswordConfig.java
+                │       └── WebSecurityConfig.java
+                └── web
+                    ├── controller
+                    └── dto
+
+```
