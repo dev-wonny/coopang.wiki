@@ -12,4 +12,5 @@
 |Document|문서화|
 |Style|스타일 변경 (예: 코드 포맷팅)|
 |Test|테스트 추가 또는 수정|
-|Setting|모티터링 세팅 작업|
+|Setting|모니터링 세팅 작업|
+|version|버전 수정|
