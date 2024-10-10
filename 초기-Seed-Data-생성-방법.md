@@ -40,6 +40,7 @@ data:
 - 초기 Seed Data를 생성할 때, user_id, hub_id, company_id, shipper_id는 고정된 값으로 생성됩니다. 
 - 이를 통해 일관된 테스트 환경을 제공하며, 쉽게 테스트할 수 있는 환경을 구축합니다.
 
+## 4. 생성된 데이터 조건
 - User: Master 사용자는 4명, HubManager, Shipper_hub는 각 허브 수만큼 1명씩 생성됩니다. Company, Shipper_customer는 각 허브에 2명씩 생성합니다.
 - Hub: 총 12개의 허브가 생성되며, 각 허브에 HubManager와 회사(과일가게, 핸드폰 가게)가 연계됩니다.
 - Company: 각 허브 마다 2개의 회사(과일가게, 핸드폰 가게)가 생성됩니다.
