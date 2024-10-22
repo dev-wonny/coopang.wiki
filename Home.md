@@ -18,6 +18,10 @@
 > **허브스포크 방식은 중앙 허브에서 물류를 관리하고, 여러 개의 지점(스포크)으로 상품을 분배하여 고객에게 배송하는 구조입니다.**
 
 ---
+## 🗓️ 개발 기간
+* 2024.09.24 ~ 2024.10.25
+* [일정 링크](https://github.com/dev-wonny/coopang/wiki/%EC%9D%BC%EC%A0%95)
+* [Github Projects Todo 링크](https://github.com/users/dev-wonny/projects/1)
 
 ## 📕 요구사항 명세서
 * Wiki에 따로 요구사항 명세서를 기록하였습니다.
@@ -38,14 +42,17 @@
 * [Coopang - 테이블 설계서 - Notion](https://antique-ease-afd.notion.site/down-grade-a8766e06208e4857b113aa6cfb114422?pvs=4)
 
 ## 📋 ERD
-![ERD](./image/erd.png)
 * 테이블 설계서에 따라 만든 ERD입니다.
+![image](https://github.com/user-attachments/assets/21f0aecc-7058-4239-8e4c-addc30a2ca60)
+
 
 ## 📀 Git Branch 및 Git Commit 전략
 
 * Git Commit 전략
     * 자세한 내용은 [📘 Wiki - GitCommit 전략 링크](https://github.com/dev-wonny/coopang/wiki/Commit-%EC%A0%84%EB%9E%B5) 에서 확인 가능합니다.
 
+## 🎥 시연 영상
+* [ ▶ 시연영상 YouTube 링크]()
 
 ---
 ## 주요 시나리오
