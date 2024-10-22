@@ -17,6 +17,12 @@
 - [💳 결제 하기](https://github.com/dev-wonny/coopang/wiki/%F0%9F%92%B3-%EA%B2%B0%EC%A0%9C-%ED%95%98%EA%B8%B0)
 - [💬 상품 재고 알림](https://github.com/dev-wonny/coopang/wiki/%F0%9F%92%AC-%EC%83%81%ED%92%88-%EC%9E%AC%EA%B3%A0-%EC%95%8C%EB%A6%BC)
 - [🔔 상품 재고 수량 부족](https://github.com/dev-wonny/coopang/wiki/%F0%9F%94%94-%EC%83%81%ED%92%88-%EC%9E%AC%EA%B3%A0-%EC%88%98%EB%9F%89-%EB%B6%80%EC%A1%B1)
+- [🚪 게이트웨이](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9A%AA-%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4)
+- [👤 인증 유저](https://github.com/dev-wonny/coopang/wiki/%F0%9F%91%A4-%EC%9D%B8%EC%A6%9D-%EC%9C%A0%EC%A0%80)
+- [🌿 허브](https://github.com/dev-wonny/coopang/wiki/%F0%9F%8C%BF-%ED%97%88%EB%B8%8C)
+- [🏰 업체](https://github.com/dev-wonny/coopang/wiki/%F0%9F%8F%B0-%EC%97%85%EC%B2%B4)
+- [🧑🏼‍🏭 배송 기사](https://github.com/dev-wonny/coopang/wiki/%F0%9F%A7%91%F0%9F%8F%BC%E2%80%8D%F0%9F%8F%AD-%EB%B0%B0%EC%86%A1-%EA%B8%B0%EC%82%AC)
+- []()
 
 ### 🛠️ 적용 기술 
 - [🛠️ 적용 기술](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9B%A0%EF%B8%8F%C2%A0%EC%A0%81%EC%9A%A9-%EA%B8%B0%EC%88%A0)
