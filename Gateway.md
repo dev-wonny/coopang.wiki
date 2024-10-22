@@ -109,31 +109,6 @@ spring:
                   uri: lb://user
                   predicates:
                     - Path=/users/**, /auth/**
-
-                - id: hub
-                  uri: lb://hub
-                  predicates:
-                    - Path=/hubs/**, /companies/**, /shippers/**
-
-                - id: product
-                  uri: lb://product
-                  predicates:
-                    - Path=/products/**, /product-stocks/**, /product-stock-histories/**
-
-                - id: order
-                  uri: lb://order
-                  predicates:
-                    - Path=/orders/**, /payments/**, /payment-histories/**
-
-                - id: delivery
-                  uri: lb://delivery
-                  predicates:
-                    - Path=/deliveries/**, /delivery-route-histories/**
-
-                - id: ainoti
-                  uri: lb://ainoti
-                  predicates:
-                    - Path=/ai-request-histories/**, /slack-messages/**
             discovery:
                 locator:
                     enabled: true
@@ -149,13 +124,6 @@ spring:
 ### 2. GatewayConfig를 통한 라우팅
 
 ```java
-package com.coopang.gateway.config;
-
-import org.springframework.cloud.gateway.route.RouteLocator;
-import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-
 @Configuration
 public class GatewayConfig {
 
@@ -200,45 +168,9 @@ public class GatewayConfig {
 - 비동기 방식으로 JWT 검증 및 헤더 설정을 처리하는 필터입니다.
 
 ```java
-package com.coopang.gateway.filter;
-
-import static com.coopang.authcommon.constants.AuthConstants.AUTHORIZATION_HEADER;
-import static com.coopang.authcommon.constants.AuthConstants.ROLE_KEY;
-import static com.coopang.authcommon.constants.AuthConstants.USER_LOGIN_PATH;
-import static com.coopang.coredata.user.constants.HeaderConstants.HEADER_RESPONSE_DTO;
-import static com.coopang.coredata.user.constants.HeaderConstants.HEADER_TOKEN;
-import static com.coopang.coredata.user.constants.HeaderConstants.HEADER_USER_EMAIL;
-import static com.coopang.coredata.user.constants.HeaderConstants.HEADER_USER_ID;
-import static com.coopang.coredata.user.constants.HeaderConstants.HEADER_USER_ROLE;
-
-import com.coopang.gateway.config.JwtProperties;
-import com.coopang.gateway.error.JwtValidationException;
-import com.coopang.gateway.jwt.GatewayJwtUtil;
-import com.coopang.gateway.response.HeaderResponseDto;
-import com.coopang.gateway.user.service.RedisService;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.cloud.gateway.filter.GatewayFilterChain;
-import org.springframework.cloud.gateway.filter.GlobalFilter;
-import org.springframework.stereotype.Component;
-import org.springframework.util.ObjectUtils;
-import org.springframework.util.StringUtils;
-import org.springframework.web.server.ServerWebExchange;
-import reactor.core.publisher.Mono;
-
-import java.util.Optional;
-
 @Slf4j
 @Component
 public class JwtAuthenticationFilter implements GlobalFilter {
-    private final GatewayJwtUtil jwtUtil;
-    private final RedisService redisService;
-    private final JwtProperties jwtProperties;
-
-    public JwtAuthenticationFilter(GatewayJwtUtil jwtUtil, RedisService redisService, JwtProperties jwtProperties) {
-        this.jwtUtil = jwtUtil;
-        this.redisService = redisService;
-        this.jwtProperties = jwtProperties;
-    }
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
@@ -293,36 +225,6 @@ public class JwtAuthenticationFilter implements GlobalFilter {
                 return new JwtValidationException("Error during JWT token validation: " + e.getMessage());
             });
     }
-
-    private boolean isExcludedPath(String path) {
-        return jwtProperties.getExcludedPaths().stream().anyMatch(path::contains);
-    }
-
-    private void setResponseHeader(ServerWebExchange exchange) {
-        HeaderResponseDto headerResponseDto = exchange.getAttribute(HEADER_RESPONSE_DTO);
-
-        if (!ObjectUtils.isEmpty(headerResponseDto)) {
-            setCustomHeader(exchange, headerResponseDto);
-            log.info("Post Filter: Added headers with UserId: {}, UserRole: {}, UserEmail: {}, Token: {}",
-                headerResponseDto.getUserId()
-                , headerResponseDto.getUserRole()
-                , headerResponseDto.getUserEmail()
-                , headerResponseDto.getToken()
-            );
-        }
-    }
-
-    private ServerWebExchange setCustomHeader(ServerWebExchange exchange, HeaderResponseDto responseDto) {
-        exchange.mutate()
-            .request(exchange.getRequest().mutate()
-                .header(HEADER_USER_ID, responseDto.getUserId())
-                .header(HEADER_USER_EMAIL, responseDto.getUserEmail())
-                .header(HEADER_USER_ROLE, responseDto.getUserRole())
-                .header(HEADER_TOKEN, responseDto.getToken())
-                .build())
-            .build();
-        return exchange;
-    }
 }
 
 ```
@@ -337,19 +239,6 @@ public class JwtAuthenticationFilter implements GlobalFilter {
 ### GatewayJwtUtil
 - 비동기 방식으로 JWT 토큰을 검증하고 정보를 추출하는 유틸리티 클래스입니다.
 ```java
-package com.coopang.gateway.jwt;
-
-import static com.coopang.authcommon.constants.AuthConstants.ROLE_KEY;
-
-import com.coopang.authcommon.jwt.JwtCommonUtil;
-import com.coopang.gateway.error.JwtValidationException;
-import io.jsonwebtoken.Claims;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.ResponseCookie;
-import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
-import org.springframework.web.server.ServerWebExchange;
-import reactor.core.publisher.Mono;
 
 @Slf4j(topic = "GatewayJwtUtil")
 @Component
@@ -365,11 +254,6 @@ public class GatewayJwtUtil {
         return jwtCommonUtil.validateTokenAsync(token);
     }
 
-    // 헤더에서 JWT 추출 - WebFlux
-    public String getTokenFromHeader(ServerWebExchange exchange) {
-        return jwtCommonUtil.extractTokenFromExchange(exchange);
-    }
-
     // 헤더에서 JWT 추출 - WebFlux (비동기 방식으로 개선)
     public Mono<String> getTokenFromHeaderAsync(ServerWebExchange exchange) {
         return Mono.defer(() -> {
@@ -383,63 +267,6 @@ public class GatewayJwtUtil {
                 return Mono.error(new JwtValidationException("Error extracting JWT token: " + e.getMessage()));
             }
         });
-    }
-
-    // 토큰에서 Claims 추출 - 비동기
-    public Mono<Claims> getClaimsAsync(String token) {
-        return jwtCommonUtil.getClaimsAsync(token);
-    }
-
-    // 토큰 검증 & Claims 추출 - 비동기
-    public Mono<Claims> getValidateClaimsFromTokenAsync(String token) {
-        return jwtCommonUtil.getValidateClaimsFromTokenAsync(token);
-    }
-
-    // 헤더의 JWT에서 Claims 추출 - 비동기
-    public Mono<Claims> getClaimsFromExchange(ServerWebExchange exchange) {
-        return jwtCommonUtil.getClaimsAsync(jwtCommonUtil.extractTokenFromExchange(exchange));
-    }
-
-    // Claims에서 사용자 ID 추출 - 비동기
-    public Mono<String> getUserIdFromClaims(Mono<Claims> claimsMono) {
-        return claimsMono.map(Claims::getSubject);
-    }
-
-    // Claims에서 사용자 역할(Role) 추출 - 비동기
-    public Mono<String> getUserRoleFromClaims(Mono<Claims> claimsMono) {
-        return claimsMono.map(claims -> claims.get(ROLE_KEY, String.class));
-    }
-
-    // Claims에서 사용자 이메일 추출 - 비동기
-    public Mono<String> getUserEmailFromClaims(Mono<Claims> claimsMono) {
-        return claimsMono.map(Claims::getId);
-    }
-
-    // JWT에서 사용자 ID 추출 - 비동기
-    public Mono<String> getUserId(ServerWebExchange exchange) {
-        return jwtCommonUtil.getClaimsAsync(jwtCommonUtil.extractTokenFromExchange(exchange))
-            .map(Claims::getSubject);
-    }
-
-    // JWT에서 사용자 역할(Role) 추출 - 비동기
-    public Mono<String> getUserRole(ServerWebExchange exchange) {
-        return jwtCommonUtil.getClaimsAsync(jwtCommonUtil.extractTokenFromExchange(exchange))
-            .map(claims -> claims.get(ROLE_KEY, String.class));
-    }
-
-    // JWT에서 사용자 이메일 추출 - 비동기
-    public Mono<String> getUserEmail(ServerWebExchange exchange) {
-        return jwtCommonUtil.getClaimsAsync(jwtCommonUtil.extractTokenFromExchange(exchange))
-            .map(Claims::getId);
-    }
-
-    // JWT 토큰 만료 여부 확인 - 비동기
-    public Mono<Boolean> isTokenExpiredAsync(String token) {
-        return jwtCommonUtil.isTokenExpiredAsync(token);
-    }
-
-    public ResponseCookie expireAuthorizationCookie() {
-        return jwtCommonUtil.expireAuthorizationCookie();
     }
 }
 ```
