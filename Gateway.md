@@ -1,4 +1,4 @@
-## 시나리오 로직
+## Gateway filter
 
 ### Gateway filter logic
 `1. JWT 검증이 필요 없는 URL 체크`
@@ -21,7 +21,7 @@
 
 ---
 
-### 시나리오
+## Gateway 시나리오
 
 #### 회원가입
 `1. JWT 검증이 필요 없는 URL 체크` -> Auth&User server 회원가입
