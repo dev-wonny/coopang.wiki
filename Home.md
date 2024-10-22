@@ -18,31 +18,7 @@
 > **허브스포크 방식은 중앙 허브에서 물류를 관리하고, 여러 개의 지점(스포크)으로 상품을 분배하여 고객에게 배송하는 구조입니다.**
 
 ---
-## 🗓️ 개발 기간
-* 2024.09.24 ~ 2024.10.25
-* [일정 링크](https://github.com/dev-wonny/coopang/wiki/%EC%9D%BC%EC%A0%95)
-* [Github Projects Todo 링크](https://github.com/users/dev-wonny/projects/1)
 
-## 📕 요구사항 명세서
-* Wiki에 따로 요구사항 명세서를 기록하였습니다.
-* [📘 Wiki - 요구사항 명세서 링크](https://antique-ease-afd.notion.site/7f70de7531674898b18a204d5bc824c6?pvs=4)
-
-## 🛠️ 서버 설계
-* 아래 Notion 링크를 통해서 확인 가능합니다.
-* [Coopang - 서버 설계 - Notion](https://antique-ease-afd.notion.site/new-f31ecef9e274413280e64301be407833)
-
-## 📙 API 명세서 & 테이블 설계서
-* 자세한 내용은 [📦 4. API 명세서 및 테이블 설계서](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-4.-API-%EB%AA%85%EC%84%B8%EC%84%9C-%EB%B0%8F-%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%84%A4%EA%B3%84%EC%84%9C) 에서 확인 가능합니다.
-
-## 📋 ERD
-* 테이블 설계서에 따라 만든 ERD입니다.
-![image](https://github.com/user-attachments/assets/21f0aecc-7058-4239-8e4c-addc30a2ca60)
-
-
-## 📀 Git Branch 및 Git Commit 전략
-
-* Git Commit 전략
-    * 자세한 내용은 [📦 6. Git Branch 및 Git Commit 전략](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-6.-Git-Branch-%EB%B0%8F-Git-Commit-%EC%A0%84%EB%9E%B5) 에서 확인 가능합니다.
 
 ## 🎥 시연 영상
 * [ ▶ 시연영상 YouTube 링크]()
