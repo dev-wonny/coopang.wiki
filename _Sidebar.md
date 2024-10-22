@@ -11,13 +11,19 @@
 - [📦 ETC. 로그 확인 환경 설정 과정(Grafana monitoring setting)](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-ETC.-%EB%A1%9C%EA%B7%B8-%ED%99%95%EC%9D%B8-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95-%EA%B3%BC%EC%A0%95(Grafana-monitoring-setting))
 
 ### 주요 시나리오
-- []()
-- []()
-- []()
-- []()
+- [🖥️ 상품 주문](https://github.com/dev-wonny/coopang/wiki/%F0%9F%96%A5%EF%B8%8F-%EC%83%81%ED%92%88-%EC%A3%BC%EB%AC%B8)
+- [❌ 주문 취소](https://github.com/dev-wonny/coopang/wiki/%E2%9D%8C-%EC%A3%BC%EB%AC%B8-%EC%B7%A8%EC%86%8C)
+- [🚚 상품 배송](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9A%9A-%EC%83%81%ED%92%88-%EB%B0%B0%EC%86%A1)
+- [💳 결제 하기](https://github.com/dev-wonny/coopang/wiki/%F0%9F%92%B3-%EA%B2%B0%EC%A0%9C-%ED%95%98%EA%B8%B0)
+- [💬 상품 재고 알림](https://github.com/dev-wonny/coopang/wiki/%F0%9F%92%AC-%EC%83%81%ED%92%88-%EC%9E%AC%EA%B3%A0-%EC%95%8C%EB%A6%BC)
+- [🔔 상품 재고 수량 부족](https://github.com/dev-wonny/coopang/wiki/%F0%9F%94%94-%EC%83%81%ED%92%88-%EC%9E%AC%EA%B3%A0-%EC%88%98%EB%9F%89-%EB%B6%80%EC%A1%B1)
+
+### 🛠️ 적용 기술 
+- [🛠️ 적용 기술](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9B%A0%EF%B8%8F%C2%A0%EC%A0%81%EC%9A%A9-%EA%B8%B0%EC%88%A0)
 
 ### 🛠️ 인프라 설계도
-
+- []()
+- []()
 
 ### ⚙️ COOPANG 주요 기능
 - [Gateway](https://github.com/dev-wonny/coopang/wiki/Gateway)
@@ -32,16 +38,16 @@
 - []()
 - []()
 
-### Trouble Shooting
-- []()
-- []()
-- []()
+### ⁉️ Trouble Shooting
+- [동시성 이슈 : 상품 재고 관리 - 봉대현](https://github.com/dev-wonny/coopang/wiki/%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%9D%B4%EC%8A%88-:-%EC%83%81%ED%92%88-%EC%9E%AC%EA%B3%A0-%EA%B4%80%EB%A6%AC)
+- [Kafka Consumer 에러 발생 시 무한 재시도 문제 - 지민철](https://github.com/dev-wonny/coopang/wiki/Kafka-Consumer-%EC%97%90%EB%9F%AC-%EB%B0%9C%EC%83%9D-%EC%8B%9C-%EB%AC%B4%ED%95%9C-%EC%9E%AC%EC%8B%9C%EB%8F%84-%EB%AC%B8%EC%A0%9C)
+- [‼️ 배포 관련 트러블 슈팅 - 지민철](https://github.com/dev-wonny/coopang/wiki/%E2%80%BC%EF%B8%8F-%EB%B0%B0%ED%8F%AC-%EA%B4%80%EB%A0%A8-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
 - []()
 - []()
 - []()
 
 ### 🚀 추후 기술적 도전 계획
-- [지민철]()
-- [한정원]()
-- [봉대현]()
+- [지민철](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9A%80%C2%A0%EC%B6%94%ED%9B%84-%EA%B8%B0%EC%88%A0%EC%A0%81-%EB%8F%84%EC%A0%84-%EA%B3%84%ED%9A%8D-%E2%80%90-%EC%A7%80%EB%AF%BC%EC%B2%A0)
+- [한정원](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9A%80-%EC%B6%94%ED%9B%84-%EA%B8%B0%EC%88%A0%EC%A0%81-%EB%8F%84%EC%A0%84-%EA%B3%84%ED%9A%8D-%E2%80%90-%ED%95%9C%EC%A0%95%EC%9B%90)
+- [봉대현](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9A%80-%EC%B6%94%ED%9B%84-%EA%B8%B0%EC%88%A0%EC%A0%81-%EB%8F%84%EC%A0%84-%EA%B3%84%ED%9A%8D-%E2%80%90-%EB%B4%89%EB%8C%80%ED%98%84)
 
