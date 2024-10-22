@@ -19,6 +19,35 @@
 
 ---
 
+## 📕 요구사항 명세서
+* Wiki에 따로 요구사항 명세서를 기록하였습니다.
+* [📘 Wiki - 요구사항 명세서 링크](https://antique-ease-afd.notion.site/7f70de7531674898b18a204d5bc824c6?pvs=4)
+
+## 🛠️ 서버 설계
+* 아래 Notion 링크를 통해서 확인 가능합니다.
+* [Coopang - 서버 설계 - Notion](https://antique-ease-afd.notion.site/3a35eef966b34e08b1c455f537f92874?pvs=4)
+
+## 📙 API 명세서
+* API 명세서에 설계에 따라 개발을 하였고, 첫 설계와 다른점이 있다고 생각하면 [🛠️ [API 명세서] 수정 사항 #8](https://github.com/dev-wonny/coopang/issues/8)에 기록하였습니다.
+* 아래 Notion 링크를 통해서 확인 가능합니다.
+* [Coopang - API 명세서 - Notion](https://antique-ease-afd.notion.site/9897539e2e254f6b8d5ce2528ec2e373?pvs=4)
+
+## 📄 테이블 설계서
+* 요구사항 명세서의 **데이터 베이스 설계**의 규칙에 따라 작성하였습니다.
+* 아래 Notion 링크를 통해서 확인 가능합니다.
+* [Coopang - 테이블 설계서 - Notion](https://antique-ease-afd.notion.site/down-grade-a8766e06208e4857b113aa6cfb114422?pvs=4)
+
+## 📋 ERD
+![ERD](./image/erd.png)
+* 테이블 설계서에 따라 만든 ERD입니다.
+
+## 📀 Git Branch 및 Git Commit 전략
+
+* Git Commit 전략
+    * 자세한 내용은 [📘 Wiki - GitCommit 전략 링크](https://github.com/dev-wonny/coopang/wiki/Commit-%EC%A0%84%EB%9E%B5) 에서 확인 가능합니다.
+
+
+---
 ## 주요 시나리오
 
 <aside>
