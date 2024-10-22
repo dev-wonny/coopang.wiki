@@ -1,5 +1,6 @@
 ## 시나리오 로직
 
+### Gateway filter logic
 `1. JWT 검증이 필요 없는 URL 체크`
 
 `2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청`
@@ -18,17 +19,30 @@
 
 `9. 변경된 요청으로 체인 필터 진행`
 
-### 회원가입
-`1. JWT 검증이 필요 없는 URL 체크` -> Auth&User server
+### 시나리오
 
-### 로그인 (Header : no include JWT Token)
+#### 회원가입
+`1. JWT 검증이 필요 없는 URL 체크` -> Auth&User server 회원가입
+```yml
+jwt:
+    excluded-paths:
+        - /get
+        - /post
+        - /users/v1/join
+        - /swagger-ui
+        - /v3/api-docs
+        - /actuator
+```
 
-`2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> Auth&User server
+#### 로그인 (Header : no include JWT Token)
+`1. JWT 검증이 필요 없는 URL 체크` -> 통과
+`2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> Auth&User server 로그인 요청
 - Auth&User server 에서 아이디와 비번이 일치하는 체크한 후 JWT Token을 쿠키에 담아 리턴합니다.
 
-### 로그인 (Header : include JWT Token)
+#### 로그인 (Header : include JWT Token)
 - 로그인시 아이디와 비번을 보내지 않습니다. 비밀번호 검증 로직을 타지 않습니다
 
+`1. JWT 검증이 필요 없는 URL 체크` -> 통과
 `2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> 해당 아님
 `3. 헤더에서 jwt token 가져옴`
 `4. 블랙리스트 검증` -> 로그아웃을 처리한 jwt token 인지 검증합니다.
@@ -38,7 +52,8 @@
 
 ### 서버 별 요청 라우팅
 - 로그인 이후 frontend에서 Jwt Token을 보내고 있다고 가정합니다.
-- user, hub, shipper, company, product, order, payment, delivery, ainoti 요청인 경우에 해당합니다. 
+- user, hub, shipper, company, product, order, payment, delivery, ainoti 요청인 경우에 해당합니다.
+
 `1. JWT 검증이 필요 없는 URL 체크` -> 통과
 `2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> 해당 아님
 `3. 헤더에서 jwt token 가져옴`
@@ -53,14 +68,16 @@
 - 로그인 이후 frontend에서 Jwt Token을 보내고 있다고 가정합니다.
 - 유저 정보 조회를 한다고 가정하겠습니다.
 
-`1. JWT 검증이 필요 없는 URL 체크` -> 통과
-`2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> 해당 아님
-`3. 헤더에서 jwt token 가져옴`
-`4. 블랙리스트 검증` -> redis에 등록된 로그아웃 jwt token을 체크합니다. 
 - jwt 유효시간 1시간, redis blackList 유효시간 1시간
 - 유효 시간이 일치하기 때문에 jwt token을 재사용하지 못합니다.
 - 이미 로그아웃한 jwt Token을 재사용하지 못하도록 검증합니다.
 - JwtValidationException "JWT token is blacklisted: " + token 반환합니다.
+
+`1. JWT 검증이 필요 없는 URL 체크` -> 통과
+`2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> 해당 아님
+`3. 헤더에서 jwt token 가져옴`
+`4. 블랙리스트 검증` -> redis에 등록된 로그아웃 jwt token을 체크합니다. 
+
 
 ---
 
