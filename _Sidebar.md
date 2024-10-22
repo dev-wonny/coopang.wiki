@@ -21,10 +21,6 @@
 ### 🛠️ 적용 기술 
 - [🛠️ 적용 기술](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9B%A0%EF%B8%8F%C2%A0%EC%A0%81%EC%9A%A9-%EA%B8%B0%EC%88%A0)
 
-### 🛠️ 인프라 설계도
-- []()
-- []()
-
 ### ⚙️ COOPANG 주요 기능
 - [Gateway](https://github.com/dev-wonny/coopang/wiki/Gateway)
 - [Auth & User](https://github.com/dev-wonny/coopang/wiki/Auth-&-User)
