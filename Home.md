@@ -49,7 +49,7 @@
 ## 📀 Git Branch 및 Git Commit 전략
 
 * Git Commit 전략
-    * 자세한 내용은 [📘 Wiki - GitCommit 전략 링크](https://github.com/dev-wonny/coopang/wiki/Commit-%EC%A0%84%EB%9E%B5) 에서 확인 가능합니다.
+    * 자세한 내용은 [📦 6. Git Branch 및 Git Commit 전략](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-6.-Git-Branch-%EB%B0%8F-Git-Commit-%EC%A0%84%EB%9E%B5) 에서 확인 가능합니다.
 
 ## 🎥 시연 영상
 * [ ▶ 시연영상 YouTube 링크]()
