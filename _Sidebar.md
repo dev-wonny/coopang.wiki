@@ -10,13 +10,27 @@
 - [📦 8. Multi Module](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-8.-Multi-Module)
 - [📦 ETC. 로그 확인 환경 설정 과정(Grafana monitoring setting)](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-ETC.-%EB%A1%9C%EA%B7%B8-%ED%99%95%EC%9D%B8-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95-%EA%B3%BC%EC%A0%95(Grafana-monitoring-setting))
 
-### Advanced Topics
+### 주요 시나리오
+- []()
+- []()
+- []()
+- []()
+
+### 🛠️ 인프라 설계도
+
+
+### ⚙️ COOPANG 주요 기능
 - [Gateway](https://github.com/dev-wonny/coopang/wiki/Gateway)
 - [Auth & User](https://github.com/dev-wonny/coopang/wiki/Auth-&-User)
 - [Hub & Company & Shipper](https://github.com/dev-wonny/coopang/wiki/Hub-&-Company-&-Shipper)
 - []()
 - []()
 
+### 🧠 기술적 의사결정
+- []()
+- []()
+- []()
+- []()
 
 ### Trouble Shooting
 - []()
@@ -25,3 +39,9 @@
 - []()
 - []()
 - []()
+
+### 🚀 추후 기술적 도전 계획
+- [지민철]()
+- [한정원]()
+- [봉대현]()
+
