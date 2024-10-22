@@ -51,6 +51,11 @@
 - []()
 - []()
 
+### 🎖️ 기여
+- [지민철]()
+- [한정원]()
+- [봉대현]()
+
 ### 🚀 추후 기술적 도전 계획
 - [지민철](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9A%80%C2%A0%EC%B6%94%ED%9B%84-%EA%B8%B0%EC%88%A0%EC%A0%81-%EB%8F%84%EC%A0%84-%EA%B3%84%ED%9A%8D-%E2%80%90-%EC%A7%80%EB%AF%BC%EC%B2%A0)
 - [한정원](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9A%80-%EC%B6%94%ED%9B%84-%EA%B8%B0%EC%88%A0%EC%A0%81-%EB%8F%84%EC%A0%84-%EA%B3%84%ED%9A%8D-%E2%80%90-%ED%95%9C%EC%A0%95%EC%9B%90)
