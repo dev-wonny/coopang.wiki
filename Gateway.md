@@ -1,4 +1,4 @@
-# 시나리오 로직
+## 시나리오 로직
 
 `1. JWT 검증이 필요 없는 URL 체크`
 
@@ -20,9 +20,8 @@
 
 # 서버 별 라우팅
 
-1. application.yml로 라우팅 가능
+### 1. application.yml로 라우팅 가능
 
-<aside>
 💡
 
 ```yml
@@ -72,16 +71,13 @@ spring:
 
 ```
 
-</aside>
 
-장정: 코드 수정없이 라우팅 수정 가능
-
-단점: 
+- 장정: 코드 수정없이 라우팅 수정 가능
+- 단점: 
 1) run 해야 작동하는지 안하는지 구별 가능
+2) 조금이라도 틀리면 작동 안함
 
-2)조금이라도 틀리면 작동 안함
-
-1. GatewayConfig 라우팅 가능
+### 2. GatewayConfig 라우팅 가능
 
 ```java
 package com.coopang.gateway.config;
@@ -114,21 +110,23 @@ public class GatewayConfig {
 }
 ```
 
-장점: 디버깅 가능
+- 장점: 디버깅 가능
+- 단점: 수정시 코드 배포 후 재시작
 
-단점: 수정시 코드 배포 후 재시작
+### 결론
+- 둘 다 가능하게 했지만, 기본 동작은 GatewayConfig 으로 처리
+### 이유
+- application.yml에 의존하기에는 게이트웨이가 라우팅을 담당하고 있어서 오류가 발생하면 안되기 때문
 
-따라서 둘다 가능하게 했지만, 기본 동작은 GatewayConfig 으로 처리
+---
 
-이유는 application.yml에 의존하기에는 게이트웨이가 라우팅을 담당하고 있어서 오류가 발생하면 안되기 때문
 
-# 함수형 프로그래밍
+## 함수형 프로그래밍
 
-게이트웨이는 reactive web flux를 사용.
+- 게이트웨이는 reactive web flux를 사용.
+- 비동기로 라우팅을 처리합니다.
+- 따라서 비동기 함수형 프로그래밍으로 작성했습니다.
 
-비동기로 라우팅을 처리합니다.
-
-따라서 비동기 함수형 프로그래밍으로 작성했습니다.
 ```java
 package com.coopang.gateway.filter;
 
@@ -257,13 +255,13 @@ public class JwtAuthenticationFilter implements GlobalFilter {
 
 ```
 
+---
 
+## GatewayJwtUtil 비동기 함수
 
-# GatewayJwtUtil 비동기 함수
+- JwtCommonUtil 를 인증 모듈에 넣어서 gateway와 auth 에서 공통으로 사용하도록 했습니다.
 
-JwtCommonUtil 를 인증 모듈에 넣어서 gateway와 auth 에서 공통으로 사용하도록 했습니다.
-
-JwtCommonUtil를 주입 받아서 GatewayJwtUtil에서 비동기 함수로 재정의하여 사용했습니다.
+- JwtCommonUtil를 주입 받아서 GatewayJwtUtil에서 비동기 함수로 재정의하여 사용했습니다.
 ```java
 package com.coopang.gateway.jwt;
 
