@@ -33,8 +33,11 @@
 - []()
 
 ### 🧠 기술적 의사결정
-- []()
-- []()
+- [전략패턴 ‐ kafka 서비스 분리](https://github.com/dev-wonny/coopang/wiki/%EC%A0%84%EB%9E%B5%ED%8C%A8%ED%84%B4-%E2%80%90-kafka-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B6%84%EB%A6%AC)
+- [캐시관련 의사결정](https://github.com/dev-wonny/coopang/wiki/%EC%BA%90%EC%8B%9C%EA%B4%80%EB%A0%A8-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95)
+- [Querydsl4RepositorySupport 사용](https://github.com/dev-wonny/coopang/wiki/Querydsl4RepositorySupport-%EC%82%AC%EC%9A%A9)
+- [주문 시나리오 변경 의사 결정](https://github.com/dev-wonny/coopang/wiki/%EC%A3%BC%EB%AC%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4--%EB%B3%80%EA%B2%BD-%EC%9D%98%EC%82%AC-%EA%B2%B0%EC%A0%95)
+- [♾️ CICD 파이프라인](https://github.com/dev-wonny/coopang/wiki/%E2%99%BE%EF%B8%8F-CICD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)
 - []()
 - []()
 
