@@ -10,13 +10,59 @@
 
 `5. 토큰 검증`
 
- `6. 토큰에서 정보 추출`
+`6. 토큰에서 정보 추출`
 
 `7. 로그인 && 헤더가 있는 경우`
 
 `8. custom header 생성`
 
 `9. 변경된 요청으로 체인 필터 진행`
+
+### 회원가입
+`1. JWT 검증이 필요 없는 URL 체크` -> Auth&User server
+
+### 로그인 (Header : no include JWT Token)
+
+`2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> Auth&User server
+- Auth&User server 에서 아이디와 비번이 일치하는 체크한 후 JWT Token을 쿠키에 담아 리턴합니다.
+
+### 로그인 (Header : include JWT Token)
+- 로그인시 아이디와 비번을 보내지 않습니다. 비밀번호 검증 로직을 타지 않습니다
+
+`2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> 해당 아님
+`3. 헤더에서 jwt token 가져옴`
+`4. 블랙리스트 검증` -> 로그아웃을 처리한 jwt token 인지 검증합니다.
+`5. 토큰 검증` -> 유효한 jwt token 인지 검증합니다.
+`6. 토큰에서 정보 추출`
+`7. 로그인 && 헤더가 있는 경우` -> 로그인이 성공했다고 리턴합니다.(로그인시 아이디와 비번을 보내지 않습니다. 비밀번호 검증 로직을 타지 않습니다)
+
+### 서버 별 요청 라우팅
+- 로그인 이후 frontend에서 Jwt Token을 보내고 있다고 가정합니다.
+- user, hub, shipper, company, product, order, payment, delivery, ainoti 요청인 경우에 해당합니다. 
+`1. JWT 검증이 필요 없는 URL 체크` -> 통과
+`2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> 해당 아님
+`3. 헤더에서 jwt token 가져옴`
+`4. 블랙리스트 검증` -> 통과
+`5. 토큰 검증` -> 통과
+`6. 토큰에서 정보 추출` -> userId, userRole, userEmail 얻음
+`7. 로그인 && 헤더가 있는 경우` -> 통과
+`8. custom header 생성` -> 헤더에 userId, userRole을 포함하여 요청한 서버로 라우팅합니다.
+
+
+### 로그아웃, 블랙리스트 token
+- 로그인 이후 frontend에서 Jwt Token을 보내고 있다고 가정합니다.
+- 유저 정보 조회를 한다고 가정하겠습니다.
+
+`1. JWT 검증이 필요 없는 URL 체크` -> 통과
+`2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> 해당 아님
+`3. 헤더에서 jwt token 가져옴`
+`4. 블랙리스트 검증` -> redis에 등록된 로그아웃 jwt token을 체크합니다. 
+- jwt 유효시간 1시간, redis blackList 유효시간 1시간
+- 유효 시간이 일치하기 때문에 jwt token을 재사용하지 못합니다.
+- 이미 로그아웃한 jwt Token을 재사용하지 못하도록 검증합니다.
+- JwtValidationException "JWT token is blacklisted: " + token 반환합니다.
+
+---
 
 # 서버 별 라우팅
 
@@ -74,8 +120,8 @@ spring:
 
 - 장정: 코드 수정없이 라우팅 수정 가능
 - 단점: 
-1) run 해야 작동하는지 안하는지 구별 가능
-2) 조금이라도 틀리면 작동 안함
+  - run 해야 작동하는지 안하는지 구별 가능
+  - 조금이라도 틀리면 작동 안함
 
 ### 2. GatewayConfig 라우팅 가능
 
@@ -111,7 +157,7 @@ public class GatewayConfig {
 ```
 
 - 장점: 디버깅 가능
-- 단점: 수정시 코드 배포 후 재시작
+- 단점: 수정 시 코드 배포 후 재시작
 
 ### 결론
 - 둘 다 가능하게 했지만, 기본 동작은 GatewayConfig 으로 처리
@@ -127,6 +173,7 @@ public class GatewayConfig {
 - 비동기로 라우팅을 처리합니다.
 - 따라서 비동기 함수형 프로그래밍으로 작성했습니다.
 
+- JwtAuthenticationFilter
 ```java
 package com.coopang.gateway.filter;
 
@@ -260,8 +307,9 @@ public class JwtAuthenticationFilter implements GlobalFilter {
 ## GatewayJwtUtil 비동기 함수
 
 - JwtCommonUtil 를 인증 모듈에 넣어서 gateway와 auth 에서 공통으로 사용하도록 했습니다.
-
 - JwtCommonUtil를 주입 받아서 GatewayJwtUtil에서 비동기 함수로 재정의하여 사용했습니다.
+
+- GatewayJwtUtil
 ```java
 package com.coopang.gateway.jwt;
 
