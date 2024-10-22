@@ -25,7 +25,7 @@
 <aside>
 💡
 
-```
+```yml
 server:
     port: 19091
 
@@ -83,7 +83,36 @@ spring:
 
 1. GatewayConfig 라우팅 가능
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/9681b260-eeff-420a-8d9e-148fa887ea0f/image.png)
+```java
+package com.coopang.gateway.config;
+
+import org.springframework.cloud.gateway.route.RouteLocator;
+import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class GatewayConfig {
+
+    @Bean
+    public RouteLocator gatewayRouteLocator(RouteLocatorBuilder builder) {
+        return builder.routes()
+            .route("user", r -> r.path("/users/**", "/auth/**")
+                .uri("lb://user"))
+            .route("hub", r -> r.path("/hubs/**", "/companies/**", "/shippers/**")
+                .uri("lb://hub"))
+            .route("product", r -> r.path("/products/**", "/product-stocks/**", "/product-stock-histories/**")
+                .uri("lb://product"))
+            .route("order", r -> r.path("/orders/**", "/payments/**", "/payment-histories/**")
+                .uri("lb://order"))
+            .route("delivery", r -> r.path("/deliveries/**", "/delivery-route-histories/**")
+                .uri("lb://delivery"))
+            .route("ainoti", r -> r.path("/ai-request-histories/**", "/slack-messages/**")
+                .uri("lb://ainoti"))
+            .build();
+    }
+}
+```
 
 장점: 디버깅 가능
 
@@ -101,7 +130,113 @@ spring:
 
 따라서 비동기 함수형 프로그래밍으로 작성했습니다.
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/326b20aa-c725-4417-97f6-ec2b1b6ec503/image.png)
+```java
+package com.coopang.gateway.jwt;
+
+import static com.coopang.authcommon.constants.AuthConstants.ROLE_KEY;
+
+import com.coopang.authcommon.jwt.JwtCommonUtil;
+import com.coopang.gateway.error.JwtValidationException;
+import io.jsonwebtoken.Claims;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseCookie;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
+import org.springframework.web.server.ServerWebExchange;
+import reactor.core.publisher.Mono;
+
+@Slf4j(topic = "GatewayJwtUtil")
+@Component
+public class GatewayJwtUtil {
+    private final JwtCommonUtil jwtCommonUtil;
+
+    public GatewayJwtUtil(JwtCommonUtil jwtCommonUtil) {
+        this.jwtCommonUtil = jwtCommonUtil;
+    }
+
+    // 토큰 검증 - 비동기
+    public Mono<Boolean> validateToken(String token) {
+        return jwtCommonUtil.validateTokenAsync(token);
+    }
+
+    // 헤더에서 JWT 추출 - WebFlux
+    public String getTokenFromHeader(ServerWebExchange exchange) {
+        return jwtCommonUtil.extractTokenFromExchange(exchange);
+    }
+
+    // 헤더에서 JWT 추출 - WebFlux (비동기 방식으로 개선)
+    public Mono<String> getTokenFromHeaderAsync(ServerWebExchange exchange) {
+        return Mono.defer(() -> {
+            try {
+                final String token = jwtCommonUtil.extractTokenFromExchange(exchange);
+                if (!StringUtils.hasText(token)) {
+                    return Mono.error(new JwtValidationException("JWT token is empty"));
+                }
+                return Mono.just(token);
+            } catch (Exception e) {
+                return Mono.error(new JwtValidationException("Error extracting JWT token: " + e.getMessage()));
+            }
+        });
+    }
+
+    // 토큰에서 Claims 추출 - 비동기
+    public Mono<Claims> getClaimsAsync(String token) {
+        return jwtCommonUtil.getClaimsAsync(token);
+    }
+
+    // 토큰 검증 & Claims 추출 - 비동기
+    public Mono<Claims> getValidateClaimsFromTokenAsync(String token) {
+        return jwtCommonUtil.getValidateClaimsFromTokenAsync(token);
+    }
+
+    // 헤더의 JWT에서 Claims 추출 - 비동기
+    public Mono<Claims> getClaimsFromExchange(ServerWebExchange exchange) {
+        return jwtCommonUtil.getClaimsAsync(jwtCommonUtil.extractTokenFromExchange(exchange));
+    }
+
+    // Claims에서 사용자 ID 추출 - 비동기
+    public Mono<String> getUserIdFromClaims(Mono<Claims> claimsMono) {
+        return claimsMono.map(Claims::getSubject);
+    }
+
+    // Claims에서 사용자 역할(Role) 추출 - 비동기
+    public Mono<String> getUserRoleFromClaims(Mono<Claims> claimsMono) {
+        return claimsMono.map(claims -> claims.get(ROLE_KEY, String.class));
+    }
+
+    // Claims에서 사용자 이메일 추출 - 비동기
+    public Mono<String> getUserEmailFromClaims(Mono<Claims> claimsMono) {
+        return claimsMono.map(Claims::getId);
+    }
+
+    // JWT에서 사용자 ID 추출 - 비동기
+    public Mono<String> getUserId(ServerWebExchange exchange) {
+        return jwtCommonUtil.getClaimsAsync(jwtCommonUtil.extractTokenFromExchange(exchange))
+            .map(Claims::getSubject);
+    }
+
+    // JWT에서 사용자 역할(Role) 추출 - 비동기
+    public Mono<String> getUserRole(ServerWebExchange exchange) {
+        return jwtCommonUtil.getClaimsAsync(jwtCommonUtil.extractTokenFromExchange(exchange))
+            .map(claims -> claims.get(ROLE_KEY, String.class));
+    }
+
+    // JWT에서 사용자 이메일 추출 - 비동기
+    public Mono<String> getUserEmail(ServerWebExchange exchange) {
+        return jwtCommonUtil.getClaimsAsync(jwtCommonUtil.extractTokenFromExchange(exchange))
+            .map(Claims::getId);
+    }
+
+    // JWT 토큰 만료 여부 확인 - 비동기
+    public Mono<Boolean> isTokenExpiredAsync(String token) {
+        return jwtCommonUtil.isTokenExpiredAsync(token);
+    }
+
+    public ResponseCookie expireAuthorizationCookie() {
+        return jwtCommonUtil.expireAuthorizationCookie();
+    }
+}
+```
 
 # GatewayJwtUtil 비동기 함수
 
