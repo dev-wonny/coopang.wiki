@@ -2,23 +2,23 @@
 
 ### Gateway filter logic
 `1. JWT 검증이 필요 없는 URL 체크`
-
+- JWT 검증이 필요 없는 URL은 excluded-paths에 정의되어 있으며, 해당 경로는 필터를 통과합니다.
 `2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청`
-
+- 로그인 시도 중이지만 헤더에 JWT 토큰이 없는 경우, 인증 서버로 로그인 요청을 보냅니다.
 `3. 헤더에서 jwt token 가져옴`
-
+- 헤더에서 JWT 토큰을 추출하여 처리합니다.
 `4. 블랙리스트 검증`
-
+- Redis에 저장된 블랙리스트를 통해 로그아웃된 JWT 토큰인지 검증합니다.
 `5. 토큰 검증`
-
+- JWT 토큰의 유효성을 검증합니다.
 `6. 토큰에서 정보 추출`
-
+- JWT 토큰에서 userId, userRole, userEmail 등의 정보를 추출합니다.
 `7. 로그인 && 헤더가 있는 경우`
-
+- 로그인 중이고, 헤더에 JWT 토큰이 있는 경우 별도 비밀번호 검증 로직을 타지 않고 처리합니다.
 `8. custom header 생성`
-
+- 사용자 정보를 바탕으로 커스텀 헤더(userId, userRole, userEmail)를 생성하여 다음 요청에 추가합니다.
 `9. 변경된 요청으로 체인 필터 진행`
-
+- JWT 검증 및 헤더 설정이 완료된 후, 변경된 요청을 다음 필터 체인으로 전달합니다.
 ---
 
 ## Gateway 시나리오
@@ -37,11 +37,13 @@ jwt:
 ```
 
 #### 로그인 (Header : no include JWT Token)
-> `1. JWT 검증이 필요 없는 URL 체크` -> 통과
-> `2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> Auth&User server 로그인 요청
+- 헤더에 JWT 토큰이 없으면 인증 서버로 로그인 요청을 보냅니다.
+> 1. JWT 검증이 필요 없는 URL 체크` -> 통과
+> 2. 로그인 && 헤더가 없는 경우: 인증 서버로 로그인 요청` -> Auth&User server 로그인 요청
 - Auth&User server 에서 아이디와 비번이 일치하는 체크한 후 JWT Token을 쿠키에 담아 리턴합니다.
 
 #### 로그인 (Header : include JWT Token)
+- JWT 토큰이 헤더에 포함된 경우, 토큰을 검증하고 정보를 추출하여 처리합니다.
 - 로그인시 아이디와 비번을 보내지 않습니다. 비밀번호 검증 로직을 타지 않습니다
 
 > 1. JWT 검증이 필요 없는 URL 체크` -> 통과
@@ -53,6 +55,7 @@ jwt:
 > 7. 로그인 && 헤더가 있는 경우` -> 로그인이 성공했다고 리턴합니다.(로그인시 아이디와 비번을 보내지 않습니다. 비밀번호 검증 로직을 타지 않습니다)
 
 #### 서버 별 요청 라우팅
+- 로그인 후에는 각 서버로의 요청이 JWT 토큰을 포함한 상태로 전달됩니다. JWT 검증을 거친 후 해당 서버로 라우팅됩니다.
 - 로그인 이후 frontend에서 Jwt Token을 보내고 있다고 가정합니다.
 - user, hub, shipper, company, product, order, payment, delivery, ainoti 요청인 경우에 해당합니다.
 
@@ -67,6 +70,7 @@ jwt:
 
 
 #### 로그아웃, 블랙리스트 token
+- JWT 토큰이 블랙리스트에 포함된 경우, 해당 토큰으로의 요청은 처리되지 않으며, 유효 시간이 일치하도록 Redis에 저장된 블랙리스트 유효 시간도 1시간입니다.
 - 로그인 이후 frontend에서 Jwt Token을 보내고 있다고 가정합니다.
 - 유저 정보 조회를 한다고 가정하겠습니다.
 
@@ -85,7 +89,7 @@ jwt:
 
 # 서버 별 라우팅
 
-### 1. application.yml로 라우팅 가능
+### 1. application.yml을 통한 라우팅
 
 💡
 
@@ -137,12 +141,12 @@ spring:
 ```
 
 
-- 장정: 코드 수정없이 라우팅 수정 가능
+- 장정: 코드 수정 없이 라우팅 경로 수정 가능
 - 단점: 
-  - run 해야 작동하는지 안하는지 구별 가능
+  - 잘못된 설정 시 오류를 디버깅하기 어려움
   - 조금이라도 틀리면 작동 안함
 
-### 2. GatewayConfig 라우팅 가능
+### 2. GatewayConfig를 통한 라우팅
 
 ```java
 package com.coopang.gateway.config;
@@ -175,11 +179,11 @@ public class GatewayConfig {
 }
 ```
 
-- 장점: 디버깅 가능
-- 단점: 수정 시 코드 배포 후 재시작
+- 장점: 디버깅 및 테스트가 용이
+- 단점: 코드 수정 시 배포 필요
 
 ### 결론
-- 둘 다 가능하게 했지만, 기본 동작은 GatewayConfig 으로 처리
+- 둘 다 가능하지만, 게이트웨이의 기본 라우팅은 GatewayConfig에서 처리하며, 안정성을 위해 직접 코드에서 라우팅 설정을 관리합니다.
 ### 이유
 - application.yml에 의존하기에는 게이트웨이가 라우팅을 담당하고 있어서 오류가 발생하면 안되기 때문
 
@@ -192,7 +196,9 @@ public class GatewayConfig {
 - 비동기로 라우팅을 처리합니다.
 - 따라서 비동기 함수형 프로그래밍으로 작성했습니다.
 
-- JwtAuthenticationFilter
+### JwtAuthenticationFilter
+- 비동기 방식으로 JWT 검증 및 헤더 설정을 처리하는 필터입니다.
+
 ```java
 package com.coopang.gateway.filter;
 
@@ -328,7 +334,8 @@ public class JwtAuthenticationFilter implements GlobalFilter {
 - JwtCommonUtil 를 인증 모듈에 넣어서 gateway와 auth 에서 공통으로 사용하도록 했습니다.
 - JwtCommonUtil를 주입 받아서 GatewayJwtUtil에서 비동기 함수로 재정의하여 사용했습니다.
 
-- GatewayJwtUtil
+### GatewayJwtUtil
+- 비동기 방식으로 JWT 토큰을 검증하고 정보를 추출하는 유틸리티 클래스입니다.
 ```java
 package com.coopang.gateway.jwt;
 
