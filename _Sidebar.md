@@ -1,5 +1,5 @@
 ### Getting Started
-- [Introduction](Introduction)
+- [Introduction](📦 0. 중간 발표 추가 자료)
 - [Installation](Installation)
 
 ### Advanced Topics
