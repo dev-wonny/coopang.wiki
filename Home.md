@@ -29,37 +29,37 @@
 <aside>
 
 1️⃣ 상품에 대한 결제 진행
-
+- 고객이 선택한 상품에 대해 결제를 완료하고, 결제 정보를 시스템에 저장합니다.
 </aside>
 
 <aside>
 
 2️⃣ 주문 등록하기
-
+- 상품 수량 차감을 시도를 하게 되며 차감 시도 성공시 재고기록에 기록이 되며 수량 차감이 이루어 집니다.
 </aside>
 
 <aside>
 
 3️⃣ 주문 결과 조회하기
-
+- 고객이 주문한 내역을 조회하고, 결제 및 배송 상태를 확인할 수 있습니다.
 </aside>
 
 <aside>
 
 4️⃣ 배송 등록하기
-
+- 스케줄링을 통해 전날 16시부터 금일 16시까지의 모든 배송 정보가 등록되고 배송이 시작됩니다.
 </aside>
 
 <aside>
 
 5️⃣ 허브 간 이동
-
+- 허브간 이동 배송기사님은 각 허브마다 1명씩 배치했으며 새벽간에 허브간 이동이 이루어집니다.
 </aside>
 
 <aside>
 
 6️⃣ 고객에게 배송
-
+- 고객 이동 배송기사님은 허브별 2명씩 배치했으며 고객 배송은 랜덤 배송기사를 선정하여 고객에게 상품이 안전하게 배송됩니다.
 </aside>
 
 ---
@@ -84,4 +84,5 @@
 
 ## 🛠️ 인프라 설계도
 
-![image](https://github.com/user-attachments/assets/3fd1566a-e87b-440a-af99-284e0c0e5bfc)
+<img width="1070" alt="image" src="https://github.com/user-attachments/assets/3c1e1292-30fe-493d-8465-21bec9bcc589">
+<img width="1184" alt="image" src="https://github.com/user-attachments/assets/fc55e51f-a471-4a92-91e0-791f6e8bdf50">
