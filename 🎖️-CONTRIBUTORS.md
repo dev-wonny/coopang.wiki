@@ -24,7 +24,7 @@
 - Commit convension 제공
 ▶ 일정 관리
 - 일정 관리, 멘토님과 스케줄 관리, 팀원 관리
-[GitHubjiminchur - Overview](https://github.com/jiminchur)​
+- [GitHubjiminchur - Overview](https://github.com/jiminchur)​
 
 ## 한정원
 ### 부팀장
@@ -61,7 +61,7 @@
 - reactive 함수로 작성
 ▶ User
 - 스프링시큐리티 공통 CommonApiHeaderFilter 만들어서 각 서버에서 설정을 통일 시킴-
-[GitHubdev-wonny - Overview](https://github.com/dev-wonny)​
+- [GitHubdev-wonny - Overview](https://github.com/dev-wonny)​
 
 
 ## 봉대현
@@ -78,7 +78,7 @@
 - kafka의 메시지 오류 및 DLT 구현(오류가 발생한 메시지를 별도의 주제로 저장하여, 오류 원인을 분석하고 재처리)
 ▶ 재고 기록 관리 개발
 - 재고 수량 변동관련 기록들을 관리
-[GitHubbongdaehyun - Overview](https://github.com/bongdaehyun)​
+- [GitHubbongdaehyun - Overview](https://github.com/bongdaehyun)​
 
 
 ## 이재구
@@ -86,3 +86,4 @@
 ▶ 초입에 개인 사정으로 인해 잠시 쉬셨다가, 다시 참여.
 - 테스트 코드 작성
 - 최종 발표 브로슈어 작성
+- [GitHub dlworn5434 - Overview](https://github.com/dlworn5434)
