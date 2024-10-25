@@ -1,5 +1,5 @@
 ### Getting Started
-- [📦 1. Coopang](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-1.-Coopang)
+- [📦 1. Coopang 팀원 소개](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-1.-Coopang-%ED%8C%80%EC%9B%90-%EC%86%8C%EA%B0%9C)
 - [📦 2. 프로젝트 개요](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-2.-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)
 - [📦 3. 기능별 시나리오](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-3.-%EA%B8%B0%EB%8A%A5%EB%B3%84-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
 - [📦 4. API 명세서 및 테이블 설계서](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-4.-API-%EB%AA%85%EC%84%B8%EC%84%9C-%EB%B0%8F-%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%84%A4%EA%B3%84%EC%84%9C)
