@@ -21,17 +21,12 @@
 - [🌿 허브](https://github.com/dev-wonny/coopang/wiki/%F0%9F%8C%BF-%ED%97%88%EB%B8%8C)
 - [🏰 업체](https://github.com/dev-wonny/coopang/wiki/%F0%9F%8F%B0-%EC%97%85%EC%B2%B4)
 - [🧑🏼‍🏭 배송 기사](https://github.com/dev-wonny/coopang/wiki/%F0%9F%A7%91%F0%9F%8F%BC%E2%80%8D%F0%9F%8F%AD-%EB%B0%B0%EC%86%A1-%EA%B8%B0%EC%82%AC)
-- []()
 
 ### 🛠️ 적용 기술 
 - [🛠️ 적용 기술](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9B%A0%EF%B8%8F%C2%A0%EC%A0%81%EC%9A%A9-%EA%B8%B0%EC%88%A0)
 
 ### ⚙️ COOPANG 주요 기능
 - [Gateway](https://github.com/dev-wonny/coopang/wiki/Gateway)
-- [Auth & User](https://github.com/dev-wonny/coopang/wiki/Auth-&-User)
-- [Hub & Company & Shipper](https://github.com/dev-wonny/coopang/wiki/Hub-&-Company-&-Shipper)
-- []()
-- []()
 
 ### 🧠 기술적 의사결정
 - [전략패턴 ‐ kafka 서비스 분리](https://github.com/dev-wonny/coopang/wiki/%EC%A0%84%EB%9E%B5%ED%8C%A8%ED%84%B4-%E2%80%90-kafka-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B6%84%EB%A6%AC)
@@ -39,16 +34,11 @@
 - [Querydsl4RepositorySupport 사용](https://github.com/dev-wonny/coopang/wiki/Querydsl4RepositorySupport-%EC%82%AC%EC%9A%A9)
 - [주문 시나리오 변경 의사 결정](https://github.com/dev-wonny/coopang/wiki/%EC%A3%BC%EB%AC%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4--%EB%B3%80%EA%B2%BD-%EC%9D%98%EC%82%AC-%EA%B2%B0%EC%A0%95)
 - [♾️ CICD 파이프라인](https://github.com/dev-wonny/coopang/wiki/%E2%99%BE%EF%B8%8F-CICD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)
-- []()
-- []()
 
 ### ⁉️ Trouble Shooting
-- [동시성 이슈 : 상품 재고 관리 - 봉대현](https://github.com/dev-wonny/coopang/wiki/%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%9D%B4%EC%8A%88-:-%EC%83%81%ED%92%88-%EC%9E%AC%EA%B3%A0-%EA%B4%80%EB%A6%AC)
-- [Kafka Consumer 에러 발생 시 무한 재시도 문제 - 지민철](https://github.com/dev-wonny/coopang/wiki/Kafka-Consumer-%EC%97%90%EB%9F%AC-%EB%B0%9C%EC%83%9D-%EC%8B%9C-%EB%AC%B4%ED%95%9C-%EC%9E%AC%EC%8B%9C%EB%8F%84-%EB%AC%B8%EC%A0%9C)
+- [‼️ 동시성 이슈 : 상품 재고 관리 - 봉대현](https://github.com/dev-wonny/coopang/wiki/%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%9D%B4%EC%8A%88-:-%EC%83%81%ED%92%88-%EC%9E%AC%EA%B3%A0-%EA%B4%80%EB%A6%AC)
+- [‼️ Kafka Consumer 에러 발생 시 무한 재시도 문제 - 지민철](https://github.com/dev-wonny/coopang/wiki/Kafka-Consumer-%EC%97%90%EB%9F%AC-%EB%B0%9C%EC%83%9D-%EC%8B%9C-%EB%AC%B4%ED%95%9C-%EC%9E%AC%EC%8B%9C%EB%8F%84-%EB%AC%B8%EC%A0%9C)
 - [‼️ 배포 관련 트러블 슈팅 - 지민철](https://github.com/dev-wonny/coopang/wiki/%E2%80%BC%EF%B8%8F-%EB%B0%B0%ED%8F%AC-%EA%B4%80%EB%A0%A8-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
-- []()
-- []()
-- []()
 
 ### 🎖️ CONTRIBUTORS
 - [🎖️ CONTRIBUTORS](https://github.com/dev-wonny/coopang/wiki/%F0%9F%8E%96%EF%B8%8F-CONTRIBUTORS)
