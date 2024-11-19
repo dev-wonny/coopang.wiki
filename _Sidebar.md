@@ -9,6 +9,10 @@
 - [📦 8. Multi Module](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-8.-Multi-Module)
 - [📦 ETC. 로그 확인 환경 설정 과정(Grafana monitoring setting)](https://github.com/dev-wonny/coopang/wiki/%F0%9F%93%A6-ETC.-%EB%A1%9C%EA%B7%B8-%ED%99%95%EC%9D%B8-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95-%EA%B3%BC%EC%A0%95(Grafana-monitoring-setting))
 
+### 개발
+- [Stateless 구조와 코레오그래피 기반 SAGA 패턴 적용 사례Stateless 구조코레오그래피 기반 SAGA 패턴 적용 사례](https://cutewonny.tistory.com/entry/Coopang-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-Stateless-%EA%B5%AC%EC%A1%B0%EC%99%80-%EC%BD%94%EB%A0%88%EC%98%A4%EA%B7%B8%EB%9E%98%ED%94%BC-%EA%B8%B0%EB%B0%98-SAGA-%ED%8C%A8%ED%84%B4-%EC%A0%81%EC%9A%A9-%EC%82%AC%EB%A1%80Stateless-%EA%B5%AC%EC%A1%B0%EC%BD%94%EB%A0%88%EC%98%A4%EA%B7%B8%EB%9E%98%ED%94%BC-%EA%B8%B0%EB%B0%98-SAGA-%ED%8C%A8%ED%84%B4-%EC%A0%81%EC%9A%A9-%EC%82%AC%EB%A1%80)
+
+
 ### 주요 시나리오
 - [🖥️ 상품 주문](https://github.com/dev-wonny/coopang/wiki/%F0%9F%96%A5%EF%B8%8F-%EC%83%81%ED%92%88-%EC%A3%BC%EB%AC%B8)
 - [❌ 주문 취소](https://github.com/dev-wonny/coopang/wiki/%E2%9D%8C-%EC%A3%BC%EB%AC%B8-%EC%B7%A8%EC%86%8C)
@@ -42,9 +46,6 @@
 
 ### 🎖️ CONTRIBUTORS
 - [🎖️ CONTRIBUTORS](https://github.com/dev-wonny/coopang/wiki/%F0%9F%8E%96%EF%B8%8F-CONTRIBUTORS)
-- [지민철 - Issue]()
-- [한정원 - Issue]()
-- [봉대현 - Issue]()
 
 ### 🚀 추후 기술적 도전 계획
 - [지민철](https://github.com/dev-wonny/coopang/wiki/%F0%9F%9A%80%C2%A0%EC%B6%94%ED%9B%84-%EA%B8%B0%EC%88%A0%EC%A0%81-%EB%8F%84%EC%A0%84-%EA%B3%84%ED%9A%8D-%E2%80%90-%EC%A7%80%EB%AF%BC%EC%B2%A0)
